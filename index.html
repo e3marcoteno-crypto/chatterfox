@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatterFox • Voice animator</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:4vh 5%;font:16px system-ui;background:#101320;color:#f8f6ff}
+header,section,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:24px}b{font-size:23px;letter-spacing:-1px}em{color:#ff9761;font-style:normal}
+small,footer,p{color:#b6bdd5}canvas{width:100%;display:block;border-radius:20px}
+section{margin:18px 0}button,header label{background:#292f46;border:0;border-radius:12px;color:white;font:600 15px system-ui;padding:13px 18px;cursor:pointer}
+header label,#play{background:#aaf5cd;color:#10271e}button:disabled{opacity:.45;cursor:default}
+input{accent-color:#acffd2;min-width:60px}#seek{flex:1}footer{border-top:1px solid #363952;padding-top:20px;justify-content:space-between}
+#status{font-size:14px;overflow-wrap:anywhere}header label:focus-within{outline:2px solid white}
+</style>
+<header><b>Chatter<em>Fox</em></b><small>VOICE ANIMATOR &nbsp; / &nbsp; 01</small>
+<label>+ Load audio<input id="file" type="file" accept="audio/*" style="position:absolute;width:1px;opacity:0"></label></header>
+<canvas width="1280" height="720" aria-label="Animated orange fox at twilight"></canvas>
+<section><button id="play">▶ Play</button><input id="seek" aria-label="Playback position" type="range" min="0" step=".001" value="0"><small id="clock"></small></section>
+<footer><label>Expression <input type="range" min=".25" max="2" step=".05" value="1" id="gain"></label>
+<div><button id="json">Save cues</button> <button id="video">Export WebM</button></div></footer>
+<p id="status" role="status">Silent demo · Load a voice clip up to 60 seconds. Audio stays on this device.</p>
+<script src="cues.js"></script><script src="studio.js"></script>
+</html>
